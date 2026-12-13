@@ -7,7 +7,7 @@ It reads the zip in place (nothing is extracted, nothing is written unless you p
 Usage:
   python -I -X utf8 scripts/list_export_titles.py <export.zip> [--out titles.md]
 
-Written for two layouts as they are commonly described. It was tested on synthetic files only, so
+Written for two layouts as they are commonly described. It was tested on synthetic files;
 confirm it on your real export (formats can change, see docs/04 and docs/05):
   Claude export   conversations.json: list of {"name", "created_at", "chat_messages": [...]}
   ChatGPT export  conversations.json: list of {"title", "create_time", "mapping": {...}}

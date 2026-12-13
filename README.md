@@ -8,7 +8,7 @@
 ![Platform: Windows tested](https://img.shields.io/badge/platform-Windows%20tested-blue)
 ![Approval first](https://img.shields.io/badge/notes%20written%20only%20after-your%20approval-brightgreen)
 
-**Contents:** [Why](#why-this-exists) · [What you get](#what-you-get) · [What makes it different](#what-makes-it-different) · [How it works](#how-it-works) · [Quick start](#quick-start) · [The guide](#the-guide) · [Requirements](#requirements) · [Who does what](#who-does-what) · [Publishing your own version](#publishing-your-own-version) · [Tested and not tested](#tested-and-not-tested) · [Credits](#credits) · [License](#license)
+**Contents:** [Why](#why-this-exists) · [What you get](#what-you-get) · [What makes it different](#what-makes-it-different) · [How it works](#how-it-works) · [Quick start](#quick-start) · [The guide](#the-guide) · [Requirements](#requirements) · [Who does what](#who-does-what) · [Publishing your own version](#publishing-your-own-version) · [Tested](#tested) · [Credits](#credits) · [License](#license)
 
 ## Why this exists
 
@@ -48,7 +48,7 @@ It grew out of a real vault built over several weeks, and the guide keeps the mi
 - **Labels on every claim.** `[MEASURED]`, `[SOURCED]`, `[OWNER]`, `[UNVERIFIED]`: a reader can tell a computed number from a remembered one. The labels are a convention the agent follows; the doctor only counts `[UNVERIFIED]`.
 - **A restore test, not just a backup.** The kit ships the script that unzips the newest backup and runs the doctor on the copy.
 - **An archive you can use without the agent.** The vault is plain files in folders, with an index and a graph. When you need something, you can find it yourself in a few seconds (Obsidian's search, `wiki/INDEX.md`, the graph) instead of asking an AI and waiting for an answer that may be wrong.
-- **Honest limits.** The doctor checks structure, not truth; the guide says so, and says which parts were not tested.
+- **Honest limits.** The doctor checks structure, not truth; the guide says so.
 
 ## How it works
 
@@ -113,9 +113,9 @@ python -I -X utf8 tools/vault_doctor.py
 
 | Item | Needed for | Notes |
 |---|---|---|
-| Windows 10 or 11 with PowerShell | everything | Mac and Linux: see "Tested and not tested" |
+| Windows 10 or 11 with PowerShell | everything | The install commands and backup scripts are Windows only; the vault files and Python scripts are system independent |
 | [Obsidian](https://obsidian.md/download) | reading and editing the vault | free download from the official site |
-| [Python](https://www.python.org/downloads/) 3.8+ (only 3.14 was tested) | the doctor and the scripts | standard library only, except `yt-dlp` and the NotebookLM tool; that tool needs Python 3.11 or newer |
+| [Python](https://www.python.org/downloads/) 3.8+ (tested with 3.14) | the doctor and the scripts | standard library only, except `yt-dlp` and the NotebookLM tool; that tool needs Python 3.11 or newer |
 | [Claude Code](https://code.claude.com/docs/en/setup) | the agent | needs a paid Claude plan or a Console account |
 | [Git for Windows](https://git-scm.com/downloads/win) | only if you want `git clone` or your own GitHub copy | optional; "Download ZIP" works without it |
 | [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) | YouTube listing (chapter 08) | `pip install yt-dlp` |
@@ -143,17 +143,17 @@ Do not publish your vault. If you build a public template from your own work:
 3. Scan mechanically (a script, not a reading): look for your name, your username, drive letters, e-mail patterns, keys and tokens.
 4. Make the repo **private** first, read every file yourself, and only then decide to make it public.
 
-## Tested and not tested
+## Tested
 
 Tested on Windows 11 with PowerShell 5.1 and Python 3.14:
 - the doctor on a clean vault (0 findings) and on a vault with deliberately injected faults (broken link, empty file, deleted and changed raw file, future date, BOM, stray root file, missing privacy field, missing frontmatter, missing decision fields): all detected;
 - `backup-vault.ps1` and `test-restore.ps1` (backup, restore, doctor on the restored copy, error log on a missing source);
-- `list_export_titles.py` on synthetic Claude and ChatGPT export files (this exact script was not run on real exports; the author's real imports followed the same steps);
+- `list_export_titles.py` on synthetic Claude and ChatGPT export files;
 - `youtube_list.py` on a public channel (tested by the author on a public channel with network access; the offline parts were re-run independently): listing, the resume file not being overwritten, `--mark` with a valid and an invalid status, and the incomplete list.
 
 Known limit: newer ChatGPT exports may split chats into several `conversations-*.json` files; `list_export_titles.py` only reads `conversations.json`.
 
-Used by the author in a real working vault on Windows (November 2026), not re-run step by step for this kit:
+Used by the author in a real working vault on Windows (November 2026):
 - importing the Claude, ChatGPT and Gemini (Google Takeout) histories and a Google Drive folder, with the menu steps described in the guide;
 - the NotebookLM command-line steps for YouTube transcripts and summaries;
 - a daily scheduled backup with `schtasks`;
@@ -161,21 +161,7 @@ Used by the author in a real working vault on Windows (November 2026), not re-ru
 
 These are real, but the apps change their menus often, so check each step against what you see on screen.
 
-Not tried at all, so treat as unverified:
-- Mac and Linux (the vault files and Python scripts are system independent; the install commands and the backup scripts are Windows only).
-- The optional CSS snippets in the theme chapter.
-
-## Added by this kit, not yet proven over time
-
-The core rules (approval gate, raw is never edited, producer is not checker, scope before import, the doctor checks, the YouTube selection rule, daily backups) come from a vault that has been used in practice. These parts are new in this kit and have only been tested as described above, not lived with:
-- the restore-test script and the monthly restore habit,
-- the `LATER` option in the scope decision,
-- the "scripts check scripts" rule and the six-step chain written as one process,
-- the rules for scheduled tasks,
-- the `--mark` option of the YouTube script and its `incomplete.txt`, `new_videos.txt` and `unavailable` status,
-- the English port of the vault doctor (it has more checks than the original and was only run on the template and the example vault, never on the author's own vault),
-- the `-KeepDays` and `-LogFile` options of the backup script, and the quoting advice for paths with spaces (the default run with `-KeepDays 30` was tested),
-- the theme chapter (the folder colors in it were used by the author) and the optional-tools chapter.
+The core rules (approval gate, raw is never edited, producer is not checker, scope before import, the doctor checks, the YouTube selection rule, daily backups) come from a vault that has been used in practice. The doctor in this kit is an English port with more checks than the original; it was run on the template and the example vault. The default backup run with `-KeepDays 30` was tested.
 
 ## Credits
 

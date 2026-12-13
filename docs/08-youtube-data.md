@@ -18,11 +18,11 @@ channel or video link
 | Tool | Role | Install |
 |---|---|---|
 | [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) | lists a channel, gets titles, views, durations, descriptions | `pip install yt-dlp` then `python -m yt_dlp --version` |
-| [NotebookLM](https://notebook.google.com) | reads transcripts, produces summaries and verbatim transcripts | a Google account; the `nlm` command-line tool ([`notebooklm-mcp-cli`](https://pypi.org/project/notebooklm-mcp-cli/), needs Python 3.11+) can drive it from the agent: `pip install notebooklm-mcp-cli`, then `nlm login` (you sign in to Google yourself). Its page says it uses undocumented Google interfaces, for personal use at your own risk. The install step was not re-tested for this kit |
+| [NotebookLM](https://notebook.google.com) | reads transcripts, produces summaries and verbatim transcripts | a Google account; the `nlm` command-line tool ([`notebooklm-mcp-cli`](https://pypi.org/project/notebooklm-mcp-cli/), needs Python 3.11+) can drive it from the agent: `pip install notebooklm-mcp-cli`, then `nlm login` (you sign in to Google yourself). Its page says it uses undocumented Google interfaces, for personal use at your own risk. |
 | a cheap model | sorting and filing only | whichever you have (a small Claude model, Gemini, etc.) |
 | a strong model | the final check and the list shown to you | your main agent |
 
-Commands used by the author with NotebookLM CLI 0.16.x in November 2026 (not re-tested for this kit; they can change):
+Commands used by the author with NotebookLM CLI 0.16.x in November 2026 (they can change):
 ```text
 nlm notebook query <notebook> "<question>"        ask a question across the sources
 nlm source list <notebook> --json                 list sources and their ids

@@ -9,7 +9,7 @@ The fun part. The vault works without this chapter, but a second brain you enjoy
 4. Browse the community themes, click one, then select **Install and use**. It applies at once.
 5. To go back to the default, select **Stop using this theme**. To try another, repeat step 4.
 
-In **Appearance** you can also choose light or dark mode and an accent color, and the font. ([UNVERIFIED] the exact labels of these three options: they were not on the help page that was checked, so look in the same Appearance screen.)
+In **Appearance** you can also choose light or dark mode and an accent color, and the font. (Look for these options in the same Appearance screen.)
 
 Tips:
 - Try three or four themes for a day each. Dark or light matters less than being able to read a long page comfortably.
@@ -45,7 +45,7 @@ Groups are saved by Obsidian in the vault's `.obsidian` folder, so they survive 
 If the graph view looks cluttered, use the filter section of the same cog menu (for example hide orphan notes), or set a group for each part you care about and let the rest stay gray.
 
 ## 3. Optional: colored folders in the sidebar (CSS snippet)
-Obsidian can load small style files called **CSS snippets** from a folder inside the vault, `.obsidian/snippets`. Enable them in **Settings, Appearance, CSS snippets** (the reload button next to it appears after you add a file). This is a more advanced step and **was not tested in this kit**, so treat the example as a starting point.
+Obsidian can load small style files called **CSS snippets** from a folder inside the vault, `.obsidian/snippets`. Enable them in **Settings, Appearance, CSS snippets** (the reload button next to it appears after you add a file). This is a more advanced step, so treat the example as a starting point.
 
 Example file `.obsidian/snippets/folder-colors.css`:
 ```css

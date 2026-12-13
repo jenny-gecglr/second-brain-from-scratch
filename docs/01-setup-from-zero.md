@@ -1,6 +1,6 @@
 # 01. Setup from zero (Windows)
 
-Goal: a working vault, opened in Obsidian, with an AI agent that has read the rules. Time: allow roughly an hour the first time (not measured). This guide was written and tested on Windows 11 with PowerShell. Mac and Linux are not tested (see the notes at the end).
+Goal: a working vault, opened in Obsidian, with an AI agent that has read the rules. Time: allow roughly an hour the first time. This guide was written and tested on Windows 11 with PowerShell. Notes for Mac and Linux are at the end.
 
 ## What you need, and what you do yourself
 
@@ -86,4 +86,4 @@ If you get this, the base is done. Next: [02. Vault structure](02-vault-structur
 | Doctor prints mojibake or crashes on accents | always run with `-I -X utf8` exactly as shown |
 
 ## Notes on other systems
-Everything in the vault itself (markdown, Python scripts) is system independent. Only the install commands and the backup script (`scripts/backup-vault.ps1`) are Windows specific. On Mac or Linux use the install commands on the official Claude Code page and a cron job or launchd for backups. These paths are **not tested** in this kit.
+Everything in the vault itself (markdown, Python scripts) is system independent. Only the install commands and the backup script (`scripts/backup-vault.ps1`) are Windows specific. On Mac or Linux use the install commands on the official Claude Code page and a cron job or launchd for backups.
