@@ -4,6 +4,8 @@
 
 > Build your own second brain from zero: an Obsidian vault that an AI agent maintains for you, fed by your chat history, Google Drive and YouTube, checked by rules instead of trust, and backed up with a restore you have actually tested.
 
+*Guide, with a vault template and helper scripts*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Platform: Windows tested](https://img.shields.io/badge/platform-Windows%20tested-blue)
 ![Approval first](https://img.shields.io/badge/notes%20written%20only%20after-your%20approval-brightgreen)
