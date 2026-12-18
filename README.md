@@ -1,16 +1,54 @@
 # Second Brain from Scratch
 
-![Second Brain from Scratch](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="Second Brain from Scratch" width="770">
 
-> Build your own second brain from zero: an Obsidian vault that an AI agent maintains for you, fed by your chat history, Google Drive and YouTube, checked by rules instead of trust, and backed up with a restore you have actually tested.
+**Build your own second brain from zero: an Obsidian vault that an AI agent maintains for you, fed by your chat history, Google Drive and YouTube, checked by rules instead of trust, and backed up with a restore you have actually tested.**
 
 *Guide, with a vault template and helper scripts*
+
+A 16-part guide, an empty vault template, an invented filled-in example and helper scripts, for an Obsidian vault that Claude Code keeps for you. The vault is plain Markdown files, and nothing is written to it before you approve.
+
+![A growing vault in Obsidian's graph view, zoomed out, with one color per folder](assets/graph-example.png)
+
+*A growing vault: the author's own, in the graph view zoomed far out (names hidden). Every color is one folder; chapter 16 shows how to set that up. Yours starts much smaller, and that is fine.*
+
+**Needs:** Windows 10 or 11, Obsidian, Python 3.8 or newer and Claude Code. Trying the example vault below needs only Python.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Platform: Windows tested](https://img.shields.io/badge/platform-Windows%20tested-blue)
 ![Approval first](https://img.shields.io/badge/notes%20written%20only%20after-your%20approval-brightgreen)
 
-**Contents:** [Why](#why-this-exists) · [What you get](#what-you-get) · [What makes it different](#what-makes-it-different) · [How it works](#how-it-works) · [Quick start](#quick-start) · [The guide](#the-guide) · [Requirements](#requirements) · [Who does what](#who-does-what) · [Publishing your own version](#publishing-your-own-version) · [Tested](#tested) · [Credits](#credits) · [License](#license)
+## Try it on the example vault
+
+The read-only doctor on the invented, filled-in example vault:
+
+```powershell
+git clone https://github.com/jenny-gecglr/second-brain-from-scratch
+cd second-brain-from-scratch
+python -I -X utf8 examples/filled-vault/tools/vault_doctor.py
+```
+
+```
+VAULT DOCTOR: ERROR 0 | WARNING 0 | INFO 0
+Report: outputs/vault-doctor/vault-doctor-report.md
+```
+
+It does not change any note. It rewrites one report file, `examples/filled-vault/outputs/vault-doctor/vault-doctor-report.md`. No git? Download the ZIP as in step 0 below.
+
+## Quick start
+
+0. Get this repo onto your PC: on the repo page click the green **Code** button, then **Download ZIP**, then right-click the zip and **Extract All**. (If you know git, `git clone` works too.)
+1. Install Obsidian, Python and Claude Code (full steps with commands in [01. Setup from zero](docs/01-setup-from-zero.md)).
+2. Copy `vault-template/` to your own folder (and this repo's `scripts/` folder into it), and open that folder in Obsidian.
+3. In that folder run `claude` and paste the first-run message ([docs/01, step 5](docs/01-setup-from-zero.md): open PowerShell in your vault folder, run `claude`, paste it; it also takes the first snapshot of `raw/`).
+4. Run the doctor and expect `ERROR 0 | WARNING 0 | INFO 0`:
+```powershell
+python -I -X utf8 tools/vault_doctor.py
+```
+5. Import your sources one at a time, in the order of the guide below.
+6. Make it yours: pick a theme and color the graph by folder ([chapter 16](docs/16-make-it-yours.md)).
+
+**Contents:** [Try it](#try-it-on-the-example-vault) · [Quick start](#quick-start) · [Why](#why-this-exists) · [What it looks like](#what-it-looks-like) · [What you get](#what-you-get) · [What makes it different](#what-makes-it-different) · [How it works](#how-it-works) · [The guide](#the-guide) · [Requirements](#requirements) · [Who does what](#who-does-what) · [Publishing your own version](#publishing-your-own-version) · [Tested](#tested) · [Credits](#credits) · [License](#license)
 
 ## Why this exists
 
@@ -21,10 +59,6 @@ Most people who try a "second brain" end up with one of two things: a folder of 
 It grew out of a real vault built over several weeks, and the guide keeps the mistakes that happened along the way, so you can skip them.
 
 ## What it looks like
-
-![A growing vault in Obsidian's graph view, zoomed out, with one color per folder](assets/graph-example.png)
-
-*A growing vault: the author's own, in the graph view zoomed far out (names hidden). Every color is one folder; chapter 16 shows how to set that up. Yours starts much smaller, and that is fine.*
 
 ![The same graph close up: every dot is a note, every line is a link between notes](assets/graph-example-zoom.png)
 
@@ -76,19 +110,6 @@ flowchart LR
 | Analyse and check | cheap agent, then a different tool, then a strong model | [14](docs/14-quality-chain.md) |
 | Approve and write | nothing reaches `wiki/` before your yes | [14](docs/14-quality-chain.md) |
 | Audit and back up | the doctor reads the vault; a zip leaves the PC | [11](docs/11-updating.md), [12](docs/12-backup.md) |
-
-## Quick start
-
-0. Get this repo onto your PC: on the repo page click the green **Code** button, then **Download ZIP**, then right-click the zip and **Extract All**. (If you know git, `git clone` works too.)
-1. Install Obsidian, Python and Claude Code (full steps with commands in [01. Setup from zero](docs/01-setup-from-zero.md)).
-2. Copy `vault-template/` to your own folder (and this repo's `scripts/` folder into it), and open that folder in Obsidian.
-3. In that folder run `claude` and paste the first-run message ([docs/01, step 5](docs/01-setup-from-zero.md): open PowerShell in your vault folder, run `claude`, paste it; it also takes the first snapshot of `raw/`).
-4. Run the doctor and expect `ERROR 0 | WARNING 0 | INFO 0`:
-```powershell
-python -I -X utf8 tools/vault_doctor.py
-```
-5. Import your sources one at a time, in the order of the guide below.
-6. Make it yours: pick a theme and color the graph by folder ([chapter 16](docs/16-make-it-yours.md)).
 
 ## The guide
 
