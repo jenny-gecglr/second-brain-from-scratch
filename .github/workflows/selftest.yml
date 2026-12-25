@@ -1,0 +1,40 @@
+name: selftest
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vault doctor
+        run: python -X utf8 tests/test_vault_doctor.py
+      - name: Link check
+        run: python -X utf8 tests/test_link_check.py
+      - name: Session list
+        run: python -X utf8 tests/test_recent_sessions.py
+      - name: Chat export list
+        run: python -X utf8 tests/test_list_export_titles.py
+      - name: YouTube details
+        run: python -X utf8 tests/test_youtube_details.py
+      - name: Template and example use the same tools
+        run: python -X utf8 tests/test_copies.py
+
+  backup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Backup and restore
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_backup.ps1
