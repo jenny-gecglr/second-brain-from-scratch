@@ -91,8 +91,8 @@ Add `privacy: private` or `privacy: internal` to the frontmatter of any note abo
 
 ## 9. First run (empty vault)
 1. Create the folders in section 3 (the kit already has them).
-2. Fill section 0 together with the owner.
-3. Run `python -I -X utf8 tools/vault_doctor.py --snapshot` and then without the flag. Expect 0 errors.
+2. Run `python -I -X utf8 tools/vault_doctor.py --snapshot` and then without the flag. Expect 0 errors.
+3. Fill section 0 together with the owner.
 4. Ask the owner which sources to import first, and follow the scope rule.
 
 ## 10. Do not
