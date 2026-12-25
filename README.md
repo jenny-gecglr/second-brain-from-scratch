@@ -74,6 +74,8 @@ It grew out of a real vault built over several weeks, and the guide keeps the mi
 | `vault-template/tools/vault_doctor.py` | a health check that changes no note and writes only its own report: broken links, empty files, changed raw files, future dates, privacy fields |
 | `vault-template/tools/link_check.py` | a read-only list of notes that are not connected yet: alone, without a hub page, linked one way, or named but not linked |
 | `vault-template/tools/recent_sessions.py` | a read-only list of the last Claude Code and Codex (ChatGPT) sessions in the vault, so one agent can continue where the other stopped |
+| `vault-template/tools/rule_reminder.py` | names the rule pages to open before a job, from the table in `skills/Rule-map.md`; can run by itself through an optional Claude Code hook |
+| `vault-template/tools/parts_check.py` | compares a list of the parts of a source with the finished work and names what is missing |
 | `docs/` | a 17-part guide from "download Obsidian" to "restore a backup" and "make it yours" |
 | `examples/filled-vault/` | an invented, filled-in vault: decisions, a Drive folder map, one channel import with its check report, a lesson, a rule and a private note. The doctor reports 0 findings on it |
 | `vault-template/scripts/list_export_titles.py` | lists the conversations in a Claude or ChatGPT export by title, then reads only the ones you chose |
@@ -89,6 +91,7 @@ It grew out of a real vault built over several weeks, and the guide keeps the mi
 - **Labels on every claim.** `[MEASURED]`, `[SOURCED]`, `[OWNER]`, `[UNVERIFIED]`: a reader can tell a computed number from a remembered one. The labels are a convention the agent follows; the doctor only counts `[UNVERIFIED]`.
 - **Two agents, one vault.** Claude Code and ChatGPT's Codex follow the same `AGENTS.md`, and each session starts with a list of what the other one did last, also when nobody saved a handoff.
 - **It asks at the right moment.** When a decision, a lesson or something new comes up while you work, the agent asks "Shall I save this to the second brain?" and saves only after your yes.
+- **Rules that get opened, work that gets counted.** A rule map names the rule pages for each job before it starts, and a parts list, written from the source, shows what a finished guide or summary still misses.
 - **Made for every day.** Say `note`, `task`, `from now on` or `wrap up` in the chat; the agent files it in the right place.
 - **Linked, not just stored.** Every import ends with hub pages and links between the notes, so the graph shows topics with their notes around them instead of loose files.
 - **A restore test, not just a backup.** The kit ships the script that unzips the newest backup and runs the doctor on the copy.
@@ -97,28 +100,81 @@ It grew out of a real vault built over several weeks, and the guide keeps the mi
 
 ## How it works
 
+The whole route, from an empty PC to a vault you use every day. Purple boxes are the points where you decide. Stages C to G repeat for every new source.
+
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026"}}}%%
-flowchart LR
-    A["List<br/>titles only"] --> B{"You<br/>decide"}
-    B --> C["Quality<br/>chain"]
-    C --> D{"You<br/>approve"}
-    D --> E["Wiki, doctor,<br/>backup"]
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026","secondaryColor":"#1F3026","tertiaryColor":"#14201A","clusterBkg":"#14201A","clusterBorder":"#8F8E66","titleColor":"#C7B3A3"}}}%%
+flowchart TD
+    subgraph SA["A. Set up the empty vault (chapters 01, 02)"]
+        direction LR
+        A1["Install Obsidian, Python and Claude Code"] --> A2["Copy the vault template: folders, AGENTS.md with the rules, page templates, skills list"] --> A3["First run: vault doctor and first snapshot of raw/"] --> A4["The agent asks about you and your language, and fills in the first section of AGENTS.md"]
+    end
+    subgraph SB["B. Make it safe before it fills up (chapters 01, 10, 12)"]
+        direction LR
+        B1["Daily backup to a synced folder"] --> B2["Restore test on a copy"] --> B3["Privacy: three levels, and what never goes in"] --> B4["Optional: connect ChatGPT to the same vault and rules"]
+    end
+    subgraph SC["C. Decide what comes in (chapter 03; how to export or connect: 04 to 09)"]
+        direction LR
+        C1["Request your chat exports, connect Drive or NotebookLM"] --> C2["List titles and folder names only"] --> C3["Sort them into groups"] --> C4["You mark each group: take, skip or later"] --> C5["The choice is saved as a decision page"]
+    end
+    subgraph SD["D. Bring in your sources, one at a time (chapters 04 to 09, 17)"]
+        direction LR
+        D1["Claude, ChatGPT and Gemini chats, also their saved instructions"] --> D2["Google Drive files and PDFs, web pages you clipped"] --> D3["YouTube channels and videos"] --> D4["NotebookLM notebooks"] --> D5["Exports, transcripts and chosen files stay untouched in raw/"]
+    end
+    subgraph SE["E. Check before anything is written (chapter 14 and AGENTS.md)"]
+        direction LR
+        E1["A cheap model drafts summaries and rules"] --> E2["A different tool or script checks them"] --> E3["A strong model writes a check report"] --> E4["New notes are compared with your existing pages, conflicts are shown to you"] --> E5["You see the list and the check report, then approve"]
+    end
+    subgraph SF["F. Sort the notes into category folders (chapters 02, 13)"]
+        direction LR
+        F1["Sources, rules, decisions, lessons, formulas, tools"] --> F2["Other topics: one folder per conversation"] --> F3["Existing pages are updated first; a new page gets a meaningful name, its type and date, private ones also a privacy level"] --> F4["Every claim gets a label: measured, sourced, said by you, or unverified"]
+    end
+    subgraph SG["G. Connect the notes by topic, then back to C for the next source (chapter 02)"]
+        direction LR
+        G1["One hub page per channel and per topic with two or more pages, linked both ways"] --> G2["You name the main categories"] --> G3["Main hubs join the topics, one top page joins them all"] --> G4["Links between related topics"] --> G5["Link check, index and log updated, vault doctor, then a new snapshot of raw/"]
+    end
+    subgraph SH["H. Make the graph readable (chapter 16)"]
+        direction LR
+        H1["Pick a theme"] --> H2["Folder colors in the graph: already set, change what you like"] --> H3["A new folder gets its own color"]
+    end
+    subgraph SI["I. Use it every day (chapters 01, 11, 17)"]
+        direction LR
+        I1["Ask, add, note, task, from the PC or the phone; answers name the pages they used"] --> I2["A job: the rule map names the rule pages to open first, a parts list shows what is still missing at the end"] --> I3["The agent asks: shall I save this decision or lesson? A changed rule: old versions are listed, you approve the edits"] --> I4["Wrap up: what is done, what is open, what is worth saving"] --> I5["The next session starts from the rules, the index, the log and the list of last sessions, so work you forgot to save shows up"]
+    end
+    subgraph SJ["J. Keep it healthy (chapters 11, 12, 17)"]
+        direction LR
+        J1["Add new videos and exports"] --> J2["Every week: vault doctor, link check and your quick notes; you approve each fix"] --> J3["When needed, after your yes: split a long index, archive finished projects, recheck old unverified claims and tool notes"] --> J4["Deep clean: long instruction files are measured, repeats and contradictions are listed, you approve each edit"] --> J5["Once a month: the restore test, and a look back at what you learned and which decisions worked; you choose what changes"]
+    end
+    subgraph SK["K. Optional extras, last (chapter 15)"]
+        direction LR
+        K1["Speech to text"] --> K2["A second AI tool for the checks"] --> K3["Scheduled tasks"] --> K4["A new skill: its source and files are read first, you decide"]
+    end
+    SA --> SB --> SC --> SD --> SE --> SF --> SG --> SH --> SI --> SJ -.-> SK
+    class A1,A2,B4,C1,D1,D2,D3,D4,I1,J1,K1,K2,K3 cBase
+    class A4,C3,E1,E3,E4,F3,F4,G1,G3,G4,I2 cAgent
+    class A3,B1,B2,C2,E2,G5 cTool
+    class B3,C4,E5,G2,H1,H2,H3,I3,J2,J3,J4,J5,K4 cGate
+    class C5,D5,F1,F2,I4,I5 cOut
     classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
-    classDef cAsk fill:#582377,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
-    classDef cDone fill:#8F8E66,stroke:#C7B3A3,color:#14201A,stroke-width:1.5px
-    class A,C cBase
-    class B,D cAsk
-    class E cDone
+    classDef cAgent fill:#C7B3A3,stroke:#8F8E66,color:#14201A,stroke-width:1.5px
+    classDef cGate fill:#582377,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
+    classDef cTool fill:#3F5B49,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
+    classDef cOut fill:#8F8E66,stroke:#C7B3A3,color:#14201A,stroke-width:1.5px
 ```
 
-| Step | What happens | Where it is explained |
+| Stage | What happens | Where it is explained |
 |---|---|---|
-| List | titles only, nothing is read yet | [03](docs/03-scope-rule.md) |
-| Decide | you choose per category; the choice is saved as a decision page | [03](docs/03-scope-rule.md) |
-| Analyse and check | cheap agent, then a different tool, then a strong model | [14](docs/14-quality-chain.md) |
-| Approve and write | nothing reaches `wiki/` before your yes | [14](docs/14-quality-chain.md) |
-| Audit and back up | the doctor reads the vault; a zip leaves the PC | [11](docs/11-updating.md), [12](docs/12-backup.md) |
+| A. Set up | you install three programs and copy one folder; the first run checks the empty vault and fills in who you are and which language you want | [01](docs/01-setup-from-zero.md), [02](docs/02-vault-structure.md) |
+| B. Make it safe | a zip leaves the PC every day, and a restore test proves that it opens; you decide what never goes in; ChatGPT can join the same vault | [01](docs/01-setup-from-zero.md), [10](docs/10-privacy.md), [12](docs/12-backup.md) |
+| C. Decide | titles only, nothing is read yet; you choose per group, and the choice is saved as a decision page | [03](docs/03-scope-rule.md) |
+| D. Bring in | one source at a time; the exports, transcripts and files you choose stay untouched in `raw/` | [04](docs/04-claude-history.md), [05](docs/05-chatgpt-history.md), [06](docs/06-gemini-history.md), [07](docs/07-google-drive.md), [08](docs/08-youtube-data.md), [09](docs/09-notebooklm-notebooks.md), [17](docs/17-daily-use.md) |
+| E. Check | cheap agent, then a different tool, then a strong model; conflicts with your existing pages are shown to you; nothing reaches `wiki/` before your yes | [14](docs/14-quality-chain.md), [AGENTS.md](vault-template/AGENTS.md) |
+| F. Sort | every page goes into its category folder, with a meaningful name, a type, a date and a label on each claim | [02](docs/02-vault-structure.md), [13](docs/13-lessons-and-pitfalls.md) |
+| G. Connect | hub pages and links both ways join the notes of a topic, main hubs join the topics, one top page joins everything; then the index, the log and the checks | [02](docs/02-vault-structure.md) |
+| H. Make it readable | a theme, and one color per folder in the graph | [16](docs/16-make-it-yours.md) |
+| I. Use it | plain sentences in the chat; answers name their pages, the rules for a job are opened before it starts, and the agent asks before it saves a decision or a lesson | [01](docs/01-setup-from-zero.md), [11](docs/11-updating.md), [17](docs/17-daily-use.md) |
+| J. Keep it healthy | a weekly check, a monthly look back and restore test, a deep clean of long instruction files, and a method for new exports, changed rules, old claims and a long index | [11](docs/11-updating.md), [12](docs/12-backup.md), [17](docs/17-daily-use.md) |
+| K. Extras | only when you have a reason; a new skill is read before it is installed | [15](docs/15-optional-tools.md) |
 
 ## The guide
 
@@ -134,11 +190,11 @@ flowchart LR
 | 08 | [YouTube data](docs/08-youtube-data.md) | list, select, transcripts, summaries, resume file |
 | 09 | [NotebookLM notebooks](docs/09-notebooklm-notebooks.md) | bringing existing notebooks in |
 | 10 | [Privacy](docs/10-privacy.md) | three levels, what never goes in |
-| 11 | [Updating](docs/11-updating.md) | new videos, new exports, changing a rule, weekly lint, splitting a long index, finished projects |
+| 11 | [Updating](docs/11-updating.md) | new videos, new exports, changing a rule, the rule map, the parts list, weekly lint, monthly review, deep clean, splitting a long index, finished projects |
 | 12 | [Backup and restore](docs/12-backup.md) | script, schedule, restore test |
 | 13 | [Lessons and pitfalls](docs/13-lessons-and-pitfalls.md) | what went wrong and the rule it became |
 | 14 | [Quality chain](docs/14-quality-chain.md) | cheap agents analyse, others check, a script audits |
-| 15 | [Optional tools](docs/15-optional-tools.md) | speech to text, second agent, scheduled tasks |
+| 15 | [Optional tools](docs/15-optional-tools.md) | speech to text, second agent, scheduled tasks, checking a skill before you install it |
 | 16 | [Make it yours](docs/16-make-it-yours.md) | pick an Obsidian theme, color the graph by folder, optional folder colors |
 | 17 | [Daily use](docs/17-daily-use.md) | what to say: add, ask, note, task, change a rule, wrap up; writing from your phone |
 
@@ -188,7 +244,8 @@ Tested on Windows 11 with PowerShell 5.1 and Python 3.14:
 - `youtube_list.py` on a public channel (tested by the author on a public channel with network access; the offline parts were re-run independently): listing, the resume file not being overwritten, `--mark` with a valid and an invalid status, and the incomplete list;
 - Codex CLI 0.172.0 started in a copy of `vault-template/`: `codex debug prompt-input` shows that it loads `AGENTS.md` by itself and does not load `CLAUDE.md`;
 - `link_check.py` with `tests/test_link_check.py` (12 checks on an invented vault) and on the example vault (nothing found);
-- `recent_sessions.py` with `tests/test_recent_sessions.py` (19 checks on invented session files) and on real Claude Code and Codex session files.
+- `recent_sessions.py` with `tests/test_recent_sessions.py` (19 checks on invented session files) and on real Claude Code and Codex session files;
+- `rule_reminder.py` and `parts_check.py` with `tests/test_rules_and_parts.py` (26 checks on an invented vault), and the reminder hook in a real Claude Code session on a copy of the example vault.
 
 Used by the author in a real working vault on Windows (November 2026):
 - importing the Claude, ChatGPT and Gemini (Google Takeout) histories and a Google Drive folder, with the menu steps described in the guide;
