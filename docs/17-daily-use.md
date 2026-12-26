@@ -7,7 +7,7 @@ You do not need commands. Open the agent in your vault folder and talk. These se
 | `Add this to my second brain: <text, file or link>` | the agent shows what it would write and where; after your yes it writes the pages, links them to their hub, and updates the index and the log |
 | nothing special, you just work or chat | when a decision, a lesson or something new worth keeping comes up, the agent asks right then: `Shall I save this to the second brain?` You answer yes or no |
 | `What do I know about <topic>?` | it answers from your notes and names the pages it used |
-| `Note: <text>` | one line under Notes in `Notes and tasks.md`; no questions, no wiki page |
+| `Note: <text>` | one line under Notes in `Notes and tasks.md`; no questions, because your message is the approval; no wiki page |
 | `Task: <text>` | one line under Tasks |
 | `Show my tasks` | the open tasks, in the chat |
 | `Done: <task>` | the task moves to Done, with the date |
@@ -16,7 +16,7 @@ You do not need commands. Open the agent in your vault folder and talk. These se
 | `Review the month` | what you learned, which decisions worked, which are out of date and what is open; you choose what changes |
 | `Deep clean` | the long instruction files are measured, and repeats and contradictions are listed; only what you approve is changed |
 | `Link check` | what is not connected yet, with proposals |
-| `Check the vault` | the doctor runs and you get the top findings |
+| `Check the vault` | the doctor and the rule map check run, and you get the top findings |
 | `<project> is finished, archive it` | its hub page is marked as archived and its lines in the index move under `Archive`; nothing is deleted |
 | `Wrap up` | what was done, what is open, and which decisions and lessons are worth saving; it saves what you approve |
 

@@ -11,12 +11,12 @@ description: Health check for this Obsidian vault (broken links, empty files, ch
 - When something looks broken (empty graph node, missing page).
 
 ## Steps
-1. Run from the vault root: `python -I -X utf8 tools/vault_doctor.py`
-2. Read the report in `outputs/vault-doctor/`. Start with the summary table.
-3. Tell the owner in plain words: how many ERROR, WARNING, INFO and the top 3 findings.
+1. Run from the vault root: `python -I -X utf8 tools/vault_doctor.py`, then `python -I -X utf8 tools/rule_reminder.py --check`
+2. Read the doctor's report in `outputs/vault-doctor/`, starting with the summary table, and what the rule map check printed.
+3. Tell the owner in plain words: how many ERROR, WARNING, INFO, what the rule map check found, and the top 3 findings.
 4. Propose fixes and wait for approval. The doctor fixes nothing.
-5. After fixing, run it again and show that the error count dropped.
-6. Append one line to `wiki/log.md`: `- YYYY-MM-DD HH:MM | LINT | vault_doctor: ERROR x, WARNING y | by Claude`
+5. After fixing, run both again and show that the error count dropped.
+6. If fixes were made, append one line to `wiki/log.md` (a check that changed nothing gets no line): `- YYYY-MM-DD HH:MM | LINT | vault_doctor: ERROR x, WARNING y | by Claude`
 
 ## How to read findings
 | Finding | Meaning | Action |

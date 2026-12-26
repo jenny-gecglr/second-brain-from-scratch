@@ -2,9 +2,9 @@
 
 A second brain is only useful if it stays true. Updating is small, regular and always ends the same way: links, index, log, doctor.
 
-## The closing routine (after every operation)
+## The closing routine (after every operation that changes the vault)
 1. Every new page is linked with its hub, both ways; `python -I -X utf8 tools/link_check.py` shows what is missing ([Hub pages](02-vault-structure.md#hub-pages-how-the-graph-gets-its-balls)).
-2. `wiki/INDEX.md` lists every new or changed page.
+2. `wiki/INDEX.md` lists every new or renamed page, and its line is updated when a page's subject changed.
 3. One line is appended to `wiki/log.md`: `- 2026-01-31 14:20 | INGEST | source -> pages | what changed | by Claude`.
 4. `python -I -X utf8 tools/vault_doctor.py`, and the report is **read**. If raw files were added and the report shows no error for `raw/`, run it once more with `--snapshot`. That protects the new files too. (The optional vault checker has [its own snapshot](02-vault-structure.md#why-it-is-built-this-way).)
 

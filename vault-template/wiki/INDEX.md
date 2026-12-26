@@ -4,7 +4,7 @@ updated: 2026-01-01
 ---
 # Wiki index
 
-> Catalog of every wiki page. Update it after every operation. Group pages under the headings below.
+> Catalog of every wiki page. Update it whenever a page is added, renamed or changes its subject. Group pages under the headings below.
 
 ## Hub pages (start here)
 - [[my-second-brain]]: top page, joins every main hub

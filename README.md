@@ -6,7 +6,7 @@
 
 *Guide, with a vault template and helper scripts*
 
-A 17-part guide, an empty vault template, an invented filled-in example and helper scripts, for an Obsidian vault that Claude Code keeps for you. The vault is plain Markdown files, and nothing is written to it before you approve.
+A 17-part guide, an empty vault template, an invented filled-in example and helper scripts, for an Obsidian vault that Claude Code keeps for you. The vault is plain Markdown files, and nothing goes into the wiki before you approve. A quick `Note:` or `Task:` is written at once, because the message itself is your approval.
 
 ![A growing vault in Obsidian's graph view, zoomed out, with one color per folder](assets/graph-example.png)
 
@@ -41,7 +41,7 @@ It does not change any note. It rewrites one report file, `examples/filled-vault
 1. Install Obsidian, Python and Claude Code (full steps with commands in [01. Setup from zero](docs/01-setup-from-zero.md)).
 2. Copy the folder `vault-template/` to a place of your own and open the copy in Obsidian. Everything your vault needs is inside it.
 3. In that folder run `claude` and paste the first-run message ([docs/01, step 5](docs/01-setup-from-zero.md): open PowerShell in your vault folder, run `claude`, paste it; it also takes the first snapshot of `raw/`).
-4. Run the doctor and expect `ERROR 0 | WARNING 0 | INFO 0`:
+4. Type `/exit` to leave Claude Code and return to PowerShell. Then run the doctor and expect `ERROR 0 | WARNING 0 | INFO 0`:
 ```powershell
 python -I -X utf8 tools/vault_doctor.py
 ```
@@ -256,6 +256,7 @@ Tested on Windows 11 with PowerShell 5.1 and Python 3.14:
 - `youtube_details.py` with `tests/test_youtube_details.py` (17 checks, without a network), and on a real public channel;
 - `youtube_list.py` on a public channel (tested by the author on a public channel with network access; the offline parts were re-run independently): listing, the resume file not being overwritten, `--mark` with a valid and an invalid status, and the incomplete list;
 - Codex CLI 0.172.0 started in a copy of `vault-template/`: `codex debug prompt-input` shows that it loads `AGENTS.md` by itself and does not load `CLAUDE.md`;
+- three real Codex CLI sessions (0.172.0, `codex exec`) in copies of an invented vault: it answered the test message from step 7 without changing a file; told to save a decision, it wrote the decision page, the index entry, the links and the log line, and the doctor, run outside Codex, found 0 errors; told a decision without being asked to save it, it asked first and changed nothing. Its sandbox could not start Python, as [step 7](docs/01-setup-from-zero.md#step-7-connect-chatgpt-to-the-same-vault-optional) describes;
 - `link_check.py` with `tests/test_link_check.py` (12 checks on an invented vault) and on the example vault (nothing found);
 - `recent_sessions.py` with `tests/test_recent_sessions.py` (19 checks on invented session files) and on real Claude Code and Codex session files;
 - `rule_reminder.py` and `parts_check.py` with `tests/test_rules_and_parts.py` (26 checks on an invented vault), and the reminder hook in a real Claude Code session on a copy of the example vault.

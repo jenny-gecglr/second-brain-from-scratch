@@ -8,5 +8,4 @@
 - 2026-03-08 16:40 | LESSON | shell alias deleted pages, restored from backup | lessons/shell-alias-deleted-pages | by Claude
 - 2026-03-10 11:00 | INGEST | raw/transcripts/example-kitchen-channel (2 videos) -> sources, lessons, rules | 5 pages created, check report approved | by Claude
 - 2026-03-10 12:15 | LESSON | the quality chain caught a misplaced number, with its check report | lessons/chain-in-practice, lessons/outputs-check-report-note | by Claude
-- 2026-03-10 12:40 | LINK | link_check: ALONE 0, ISLAND 0, NO HUB 0, ONE WAY 0, MENTION 0 | syntheses/my-second-brain, syntheses/import-decisions, syntheses/working-with-the-agent | by Claude
-- 2026-03-10 12:45 | LINT | vault_doctor: ERROR 0, WARNING 0, INFO 0 | outputs/vault-doctor | by Claude
+- 2026-03-10 12:40 | LINK | three hub pages linked both ways; link_check: ALONE 0, ISLAND 0, NO HUB 0, ONE WAY 0, MENTION 0 | syntheses/my-second-brain, syntheses/import-decisions, syntheses/working-with-the-agent | by Claude

@@ -58,7 +58,7 @@ If you use both, renew both after you add raw files. If you use only the doctor,
 
 **One constitution file.** `AGENTS.md` holds all rules. `CLAUDE.md` only points to it. Other agents (Codex, Gemini CLI) read `AGENTS.md` too, so the rules are the same whoever works in the vault. Keep it under 200 lines: a long rule file is not read carefully. Move detail into `wiki/rules/`.
 
-**An index and a log, always.** After every operation the agent updates `wiki/INDEX.md` and appends one line to `wiki/log.md`. The index lets it find things without opening everything. The log lets you (and the next session) see what happened and when.
+**An index and a log, always.** After every operation that changes the vault the agent appends one line to `wiki/log.md`, and updates `wiki/INDEX.md` when a page was added, renamed or changed its subject. Questions and quick notes need neither. The index lets it find things without opening everything. The log lets you (and the next session) see what happened and when.
 
 **Labels on claims.** `[MEASURED]`, `[SOURCED]`, `[OWNER]`, `[UNVERIFIED]` (see `AGENTS.md`). The point is that a reader can tell a computed number from a remembered one.
 

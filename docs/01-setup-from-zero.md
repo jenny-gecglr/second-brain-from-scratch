@@ -135,7 +135,7 @@ who I am according to section 0, what the last log line says,
 what Claude Code did last in this vault,
 and what you must ask me before you write anything. Do not change any file.
 ```
-Codex may say that it cannot find or start Python. Its sandbox can block a Python that is installed only for your Windows user. When it asks to run `tools/recent_sessions.py` outside the sandbox, read the command and choose Yes: the script only reads. If it does not ask, tell it: `Ask me for permission and run it outside the sandbox.`
+Codex may say that it cannot find or start Python. Its sandbox runs commands as a separate Windows user, and a Python that is installed only for you sits in your own folder, which that user may not open. Your Python is not broken. When it asks to run `tools/recent_sessions.py` outside the sandbox, read the command and choose Yes: the script only reads. If it does not ask, tell it: `Ask me for permission and run it outside the sandbox.`
 
 ChatGPT is connected when the answer matches your own `AGENTS.md` and `wiki/log.md`. If it does not know who you are, check that section 0 of `AGENTS.md` is filled in and that you opened the right folder.
 
@@ -144,7 +144,7 @@ ChatGPT is connected when the answer matches your own `AGENTS.md` and `wiki/log.
 
 ### Using Claude and ChatGPT together
 - **One rules file.** Claude Code gets to `AGENTS.md` through `CLAUDE.md`; Codex loads `AGENTS.md` by itself. Change a rule only in `AGENTS.md` and both follow it. Do not make a separate rules file for ChatGPT. If ChatGPT offers to import your Claude Code setup, skip it: this vault does not need it.
-- **One at a time.** Do not let both write in the vault at the same moment. Finish with one, check that it added its line to `wiki/log.md`, then open the other.
+- **One at a time.** Do not let both write in the vault at the same moment. Finish with one, check that it added its line to `wiki/log.md` if it changed the wiki, then open the other.
 - **Each one sees what the other did last.** At the start of a session both run `tools/recent_sessions.py`. It lists the last Claude Code and Codex sessions in this vault, so you can spot work you forgot to save. You can run it yourself too:
 ```powershell
 python -I -X utf8 tools/recent_sessions.py --long

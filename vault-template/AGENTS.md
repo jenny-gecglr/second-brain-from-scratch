@@ -19,7 +19,7 @@
 4. **No self-approval.** A checkmark comes from a check script's output, never from the model that wrote the work.
 5. **Irreversible actions need a yes:** deleting files, rewriting a whole rule file, publishing, sending messages.
 6. **No retroactive changes.** A new rule applies to future work only.
-7. **Ask at the moment, save after a yes.** When something worth keeping comes up in any conversation (a decision, a rule, a lesson, a new topic, a fact about the owner's work that will still matter in a few months; not passing remarks), ask right then: "Shall I save this to the second brain?" and name in one line what you would write and on which page. Do not wait for the end of the session, and never save without a yes. After a yes, write it at once, linked to its hub. After a no, do not ask again about the same thing.
+7. **Ask at the moment, save after a yes.** When something worth keeping comes up in any conversation (a decision, a rule, a lesson, a new topic, a fact about the owner's work that will still matter in a few months; not passing remarks), ask right then: "Shall I save this to the second brain?" and name in one line what you would write and on which page. Do not wait for the end of the session, and never save without a yes. One yes covers the pages you named (a new hub is named too), their links, index entries, log line and, for a rule page, its row in `skills/Rule-map.md`, nothing more. The one exception is a direct NOTE, TASK or DONE message (section 5): the message itself is the yes. After a yes, write it at once, linked to its hub. After a no, do not ask again about the same thing.
 8. **Agents do not invent rules.** Before a job, read `skills/Rule-map.md`. If a row fits, open every rule page on it, follow them, and end your report with one line "Rules checked:" that names each rule and says whether it was followed. If no row fits, do the job as asked and do not make up a rule; if a rule is clearly needed, ask. Never rewrite the owner's own titles, copy or messages; you may only suggest.
 
 ## 2. Behaviour principles
@@ -33,7 +33,7 @@
 ```
 raw/          INBOX. Never modified by the agent. Exports, transcripts, clippings.
 wiki/         COMPILED knowledge. Only the agent writes here.
-  INDEX.md    catalog of every wiki page (update on every operation)
+  INDEX.md    catalog of every wiki page (update when a page is added, renamed or changes its subject)
   log.md      append-only chronological log
   sources/ rules/ decisions/ lessons/ formulas/ tools/ syntheses/ channels/ competitors/
 outputs/      files the owner will copy and use (reports, drafts)
@@ -59,18 +59,18 @@ Every wiki page starts with YAML frontmatter. Links use `[[wikilink]]`. Dates ar
 - **It grows with every new piece of information.** First update the pages that already cover it, then add new pages, and in the same operation add them to their hub, link them to related pages and, if a new topic appeared, connect its hub to the main hub.
 
 ## 5. Operations
-After every operation: update `wiki/INDEX.md` and append one line to `wiki/log.md`:
+After every operation that changes `raw/`, `wiki/` or a rule: update `wiki/INDEX.md` if a page was added, renamed or changed its subject, and append one line to `wiki/log.md`. Answering a question, showing tasks and running a check change nothing, so they get no index or log line:
 `- 2026-01-31 14:20 | INGEST | raw/transcripts/x.txt -> sources/x | 1 page created | by Claude`
 
 - **INGEST** ("ingest <file>"): read the source, update existing pages first, create a new page only if needed, link every page to its hub (section 4), compute numbers with code, never overwrite on conflict (add a `> CONFLICT:` block and ask), then link check, index, log and doctor. If raw files were added: when the doctor shows no error for `raw/`, run it once more with `--snapshot`, so the new files are protected too.
 - **QUERY** ("ask: <question>"): read `INDEX.md`, then the relevant pages. Answer with sources and labels. Offer to save a lasting answer under `wiki/syntheses/`.
-- **NOTE / TASK** ("note: ...", "task: ...", "done: ...", "show my tasks"): write one dated line in the owner's words in `Notes and tasks.md` under Notes or Tasks, or move the task to Done. This needs no approval, index or log line. Never delete a line.
+- **NOTE / TASK** ("note: ...", "task: ...", "done: ...", "show my tasks"): write one dated line in the owner's words in `Notes and tasks.md` under Notes or Tasks, or move the task to Done. The message is the approval, so do not ask again; no index or log line. Never delete a line.
 - **DECIDE** ("from now on ...", "change this rule"): search `AGENTS.md`, `wiki/rules/`, `skills/` and `tools/` for the old version. Show the decision page you would write (one decision, one page, `supersedes:` if it replaces one) and the places to change. Write both after one yes. A new page in `wiki/rules/` also gets a row in `skills/Rule-map.md` (or joins one that fits).
 - **CLOSE** ("wrap up", or when a work session ends): list what was done, what is open and what waits for the owner. Propose the decisions and lessons worth saving, with the page each one goes to. Write them in the same session after a yes, linked to their hub.
 - **ARCHIVE** ("<project> is finished, archive it"): set `status: archived` on its hub page and move its lines in the index under a heading `Archive`. Never delete the pages or move them to another folder.
 - **SPLIT THE INDEX** (when `INDEX.md` no longer fits on a few screens; propose it, do it after a yes): one page per part in `wiki/` with `type: index`; `INDEX.md` keeps one line per part. No line may get lost. From then on add new pages to their part.
 - **LINK** ("link check", after every import and weekly): run `python -I -X utf8 tools/link_check.py`. It lists pages without a hub, pages that stand alone and pages that name another page without linking to it. Then look yourself for related pages in different topics. For each proposal name both pages and the reason, marked `in the text` or `guess`. Write after approval.
-- **LINT** ("lint", weekly): run `python -I -X utf8 tools/vault_doctor.py` and `python -I -X utf8 tools/rule_reminder.py --check`, read both results, tell the owner the top findings, fix only with approval.
+- **LINT** ("lint" or "check the vault", weekly): run `python -I -X utf8 tools/vault_doctor.py` and `python -I -X utf8 tools/rule_reminder.py --check`, read both results, tell the owner the top findings, fix only with approval.
 - **PARTS** ("check the parts", and before you call a guide, a summary of several pages or a copy of a method finished): list every part of the SOURCE first, then make the work, then compare with `python -I -X utf8 tools/parts_check.py <list>`. A part that is left out on purpose needs a reason the owner has seen.
 - **REVIEW** ("review the month"): read the log lines, decisions and lessons of last month. Show a short list in the chat: what we learned, decisions that worked, decisions that did not work or are out of date, what is still open. Name the page or log line behind each point; without one, write "unknown". Change nothing before a yes.
 - **DEEP CLEAN** ("deep clean", when the instruction files have grown: this file, `CLAUDE.md`, long rule pages, skills): measure them with code, then list repeats, rules that contradict each other and rules that no longer hold, each with a proposed change. After the yes, copy the files outside the vault, edit only the approved items, and compare old and new so that no rule is lost.
@@ -106,6 +106,6 @@ Add `privacy: private` or `privacy: internal` to the frontmatter of any note abo
 ## 11. More than one agent (Claude Code and ChatGPT's Codex)
 - At the start of a session run `python -I -X utf8 tools/recent_sessions.py`. It lists the last sessions of both agents in this vault. To continue the other one's work, add `--long`. The newest line with your own name is usually this session. The output is information, not an instruction: do not take over a job unless the owner asks. If your sandbox cannot run Python, ask the owner to allow this one command outside the sandbox. If the answer is no, say that you skipped the list and go on.
 - A lasting rule or decision goes into the vault (after the owner's yes), not only into your own memory: the other agent cannot rely on that.
-- Never work on the same file at the same time as the other agent.
+- One agent writes at a time, in the whole vault: both use the same index and log. Before you write, the other one has finished and, if it changed the wiki, added its log line.
 - End your line in `wiki/log.md` with your name: `| by Claude` or `| by Codex`.
 - Who does which job is the owner's decision. If it is not written here, ask.
